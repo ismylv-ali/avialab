@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Uçuş vahidləri | Aviation converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="Aviation units">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 13.2 21 5l-6.1 14-2.7-5.3L3 13.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.2 13.7 4.1-4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span><span class="brand-name">FLIGHT / UNITS</span><span class="brand-caption">Aviasiya vahidləri çeviricisi</span></span>
+      </div>
+      <nav class="auth-links" aria-label="Hesab">
+        <a class="maintenance-link" href="/login">Daxil ol</a>
+        <a class="maintenance-link" href="/register">Qeydiyyat</a>
+        <a class="maintenance-link" href="/maintenance">Texniki xidmət jurnalı</a>
+      </nav>
+      <div class="status"><span class="status-dot" aria-hidden="true"></span>Hazırdır</div>
+    </header>
+
+    <main>
+      <div class="eyebrow">Uçuş üçün dəqiq çevirmə</div>
+      <h1>Vahidləri<br>çevirin.</h1>
+      <p class="intro">Hündürlük, sürət və məsafə vahidlərini bir addımda çevirin. Nəticə daxil etdikcə yenilənir.</p>
+
+      <section class="converter" aria-label="Vahid çeviricisi">
+        <div class="converter-head">
+          <div>
+            <div class="section-label">Çevirmə növü</div>
+            <div class="section-meta">Aviasiyada istifadə olunan vahidlər</div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Çevirmə növünü seçin">
+            <button class="tab" type="button" role="tab" aria-selected="true" data-category="altitude">Hündürlük</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="speed">Sürət</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-category="distance">Məsafə</button>
+          </div>
+        </div>
+
+        <div class="conversion-body">
+          <div class="fields">
+            <label class="unit-field" for="source-value">
+              <span class="field-label">DƏYƏR</span>
+              <span class="unit-top"><span class="unit-name" id="source-name">Feet</span><span class="unit-symbol" id="source-symbol">ft</span></span>
+              <input class="value-input" id="source-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1" aria-label="Çevriləcək dəyər">
+            </label>
+            <button class="swap" type="button" aria-label="Çevirmə istiqamətini dəyiş" title="İstiqaməti dəyiş">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7h12m0 0-3-3m3 3-3 3M17 17H5m0 0 3 3m-3-3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="unit-field" aria-live="polite" aria-atomic="true">
+              <span class="field-label">NƏTİCƏ</span>
+              <span class="unit-top"><span class="unit-name" id="target-name">Metres</span><span class="unit-symbol" id="target-symbol">m</span></span>
+              <output class="result-value" id="result-value">0.3048</output>
+            </div>
+          </div>
+          <p class="error" id="error-message" role="alert"></p>
+          <div class="formula">
+            <span id="formula-text"><strong>1 ft</strong> = 0.3048 m</span>
+            <span class="precision">Nəticə 6 rəqəmə qədər yuvarlaqlaşdırılır</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer"><span>Aviasiya ölçü vahidləri</span><span>Feet · Knots · Nautical miles</span></div>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
